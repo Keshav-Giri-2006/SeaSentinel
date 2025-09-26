@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "SeaSentinel",
+    "slug": "seasentinel-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#0ea5e9"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.seasentinel.mobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0ea5e9"
+      },
+      "package": "com.seasentinel.mobile",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow SeaSentinel to use your location to show nearby hazards and help you report incidents."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow SeaSentinel to access your camera to take photos of hazards."
+        }
+      ]
+    ]
+  }
+}
+

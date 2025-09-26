@@ -1,0 +1,1 @@
+﻿SeaSentinel Netlify Deployment\n\nHow to deploy:\n1) Drag-and-drop this folder into Netlify deploy UI (Sites > Add new site > Deploy manually).\n2) Or zip this folder and upload.\n\nNotes:\n- SPA redirects handled by _redirects.\n- Built with Create React App.\n

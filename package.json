@@ -1,0 +1,29 @@
+{
+  "name": "seasentinel-mvp",
+  "version": "1.0.0",
+  "description": "SeaSentinel - Real-time ocean hazard alerts for coastal communities",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "backend": "cd backend && python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000",
+    "frontend": "cd frontend && npm run dev",
+    "mobile": "cd mobile && npx expo start",
+    "install-all": "npm install && cd frontend && npm install && cd ../mobile && npm install && cd ../backend && pip install -r requirements.txt"
+  },
+  "keywords": [
+    "ocean",
+    "hazards",
+    "alerts",
+    "fishermen",
+    "coastal",
+    "safety"
+  ],
+  "author": "SeaSentinel Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "expo": "^54.0.9"
+  }
+}

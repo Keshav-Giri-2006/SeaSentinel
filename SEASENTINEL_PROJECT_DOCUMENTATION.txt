@@ -1,0 +1,445 @@
+SEASENTINEL PROJECT DOCUMENTATION
+=====================================
+
+PROJECT OVERVIEW
+================
+SeaSentinel is a full-stack MVP for real-time ocean hazard alerts targeting coastal communities, especially fishermen and their families. It combines citizen reports, social media analysis, and AI chatbot/voice helpline to warn people about cyclones, rough seas, oil spills, and other marine threats.
+
+TECH STACK
+==========
+- Frontend (Website): React + Tailwind CSS + Framer Motion
+- Frontend (Mobile): React Native + Expo
+- Backend: FastAPI (Python)
+- Database: SQLite
+- SMS/Voice: Twilio
+- Maps: Leaflet (web) + React Native Maps (mobile)
+- Weather APIs: KeaWeather, IMD, OpenWeatherMap
+- Deployment: Netlify (frontend), Docker (backend)
+
+PROJECT STRUCTURE
+=================
+SeaSentinel/
+├── backend/                 # FastAPI backend
+│   ├── main.py             # Main FastAPI application
+│   ├── database.py         # Database connection and session management
+│   ├── models.py           # SQLAlchemy database models
+│   ├── schemas.py          # Pydantic schemas for request/response validation
+│   ├── services.py         # Business logic and external API integrations
+│   ├── requirements.txt    # Python dependencies
+│   ├── env.example         # Environment variables template
+│   ├── Dockerfile          # Docker configuration
+│   └── docker-compose.yml  # Docker Compose configuration
+├── frontend/               # React website
+│   ├── src/
+│   │   ├── components/     # Reusable React components
+│   │   ├── pages/          # Page components
+│   │   ├── context/        # React Context providers
+│   │   ├── services/       # API service functions
+│   │   └── index.js        # React app entry point
+│   ├── public/             # Static assets
+│   ├── package.json        # Frontend dependencies
+│   ├── tailwind.config.js  # Tailwind CSS configuration
+│   └── netlify.toml        # Netlify deployment configuration
+├── mobile/                 # React Native mobile app
+│   ├── src/
+│   │   ├── screens/        # Mobile screen components
+│   │   ├── components/     # Mobile-specific components
+│   │   ├── context/        # React Context providers
+│   │   └── services/       # API service functions
+│   ├── App.js              # Mobile app entry point
+│   ├── package.json        # Mobile dependencies
+│   └── app.json            # Expo configuration
+├── README.md               # Project overview
+├── DEPLOYMENT.md           # Detailed deployment instructions
+├── QUICK_START.md          # Quick setup guide
+└── SEASENTINEL_PROJECT_DOCUMENTATION.txt  # This file
+
+CORE FUNCTIONALITY
+==================
+
+1. HAZARD REPORTING SYSTEM
+--------------------------
+- Citizens can report hazards with photo, location, and description
+- Real-time hazard creation triggers immediate phone calls to demo numbers
+- Mock hazard examples for easy testing (8 pre-configured scenarios)
+- Image upload functionality with validation
+- GPS location detection and manual coordinate entry
+- Immediate SMS and voice alerts sent to demo numbers upon hazard submission
+
+2. LIVE MAP WITH WEATHER INTEGRATION
+------------------------------------
+- Interactive map showing all active hazards
+- Real-time weather data from multiple sources:
+  * KeaWeather API
+  * IMD (India Meteorological Department)
+  * OpenWeatherMap API
+- Weather overlay layers: precipitation, temperature, wind
+- Auto-updates every 5 minutes
+- Manual weather update button
+- Weather-based hazard detection and alerts
+- Filtering by hazard type and severity
+- Search functionality
+- Weather hazards displayed in sidebar with source information
+
+3. IMMEDIATE ALERT SYSTEM
+-------------------------
+- When hazard is reported, system automatically calls demo numbers
+- Voice message: "Emergency alert: [hazard type] detected near [location]. Activities like boating and swimming are dangerous at this time. Please stay away from the area and inform others."
+- Multi-language support (Tamil, English, Telugu, Hindi)
+- Interactive voice response (IVR) system
+- SMS alerts with multi-language support
+- Primary demo number: +919884481027 (always included in alerts)
+- Additional demo numbers: +919884481025, +919884415499
+
+4. SOCIAL MEDIA INTEGRATION
+---------------------------
+- Mock Twitter/X hazard posts
+- Simulated social media feed with 8 realistic posts
+- Real-time social media monitoring (placeholder)
+- Citizen engagement through social platforms
+- Posts include hazard types, locations, and timestamps
+
+5. AI VOICE HELPLINE
+--------------------
+- Twilio-powered voice assistant
+- Location-based hazard information
+- Multi-language support
+- PIN code/location input system
+- Real-time hazard status updates
+
+6. ADMIN DASHBOARD
+------------------
+- Trigger SMS and voice alerts
+- Monitor system statistics
+- Manage hazard reports
+- Broadcast alerts to all registered users
+- System health monitoring
+
+DATABASE SCHEMA
+===============
+Tables:
+- hazards: Stores hazard reports with location, type, severity, description
+- social_posts: Mock social media posts
+- alerts: Alert logs and broadcast history
+- helpline_calls: Helpline call logs
+- users: User management (basic implementation)
+
+API ENDPOINTS
+=============
+Backend API (FastAPI) - http://localhost:8000
+
+Core Endpoints:
+- GET /api/hazards - Get all active hazards
+- POST /api/hazards - Create new hazard report
+- GET /api/hazards/{id} - Get specific hazard
+- POST /api/hazards/upload - Upload hazard image
+
+Weather Endpoints:
+- GET /api/weather/hazards?latitude={lat}&longitude={lon} - Get weather hazards
+- GET /api/weather/update-map - Update map with weather data
+
+Alert Endpoints:
+- POST /api/alerts/sms - Send SMS alert
+- POST /api/alerts/voice - Trigger voice alert
+- POST /api/admin/broadcast - Admin broadcast alert
+
+Social Media Endpoints:
+- GET /api/social/posts - Get social media posts
+- GET /api/social/feed - Get social media feed
+
+Helpline Endpoints:
+- GET /api/helpline/status/{location} - Get hazard status for location
+- POST /api/helpline/call - Handle helpline call
+
+Admin Endpoints:
+- GET /api/admin/dashboard - Get admin dashboard data
+
+Twilio Integration:
+- POST /api/twilio/voice - Twilio webhook for voice calls
+- POST /api/twilio/sms - Twilio webhook for SMS
+
+ENVIRONMENT VARIABLES
+=====================
+Required in backend/.env:
+
+# Twilio Configuration
+TWILIO_ACCOUNT_SID=your_twilio_account_sid
+TWILIO_AUTH_TOKEN=your_twilio_auth_token
+TWILIO_PHONE_NUMBER=your_twilio_phone_number
+
+# Demo Phone Numbers (comma-separated)
+DEMO_PHONE_NUMBERS=+919884481027,+919884481025,+919884415499
+
+# Helpline Configuration
+HELPLINE_PHONE_NUMBER=+919884481027
+
+# Weather API Keys
+KEAWEATHER_API_KEY=your_keaweather_api_key
+IMD_API_KEY=your_imd_api_key
+OPENWEATHER_API_KEY=your_openweather_api_key
+
+# Database
+DATABASE_URL=sqlite:///./seasentinel.db
+
+# Server Configuration
+SECRET_KEY=your_secret_key_here
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+
+KEY FEATURES FOR DEMO
+=====================
+
+1. IMMEDIATE ALERT DEMONSTRATION
+-------------------------------
+- Go to "Report Hazard" page
+- Click any mock hazard example to auto-fill form
+- Submit hazard report
+- Phone (+919884481027) will immediately ring with emergency alert
+- Voice message warns about dangerous activities (boating, swimming)
+- SMS alert sent to all demo numbers
+
+2. WEATHER INTEGRATION DEMONSTRATION
+------------------------------------
+- Go to "Live Map" page
+- Click "Update Weather" button
+- See real-time weather hazards from multiple APIs
+- Weather data updates automatically every 5 minutes
+- Weather alerts displayed in sidebar
+- Weather overlay layers on map (precipitation, temperature, wind)
+
+3. MOCK HAZARD EXAMPLES
+-----------------------
+8 pre-configured hazard scenarios:
+- Rough Seas - Chennai Marina Beach (High severity)
+- Oil Spill Alert - Mumbai Port (Critical severity)
+- Cyclone Warning - Odisha Coast (Critical severity)
+- Storm Conditions - Goa Beaches (Medium severity)
+- Tsunami Alert - Andaman Islands (Critical severity)
+- Rough Seas - Kerala Backwaters (Medium severity)
+- Storm Surge - West Bengal Coast (High severity)
+- Marine Pollution - Gujarat Coast (High severity)
+
+4. MULTI-LANGUAGE SUPPORT
+-------------------------
+- Tamil, English, Telugu, Hindi
+- Interactive voice response system
+- Language selection via keypad
+- Localized alert messages
+
+5. ADMIN DASHBOARD
+------------------
+- Trigger SMS and voice alerts
+- Monitor system statistics
+- Broadcast alerts to demo numbers
+- Real-time system monitoring
+
+DEPLOYMENT INSTRUCTIONS
+=======================
+
+1. BACKEND DEPLOYMENT
+---------------------
+Option A - Local Development:
+```bash
+cd backend
+pip install -r requirements.txt
+cp env.example .env
+# Add your API keys to .env
+uvicorn main:app --reload
+```
+
+Option B - Docker:
+```bash
+cd backend
+docker-compose up -d
+```
+
+2. FRONTEND DEPLOYMENT
+----------------------
+Option A - Local Development:
+```bash
+cd frontend
+npm install
+npm start
+```
+
+Option B - Netlify:
+- Connect GitHub repository to Netlify
+- Set build command: npm run build
+- Set publish directory: build
+- Deploy automatically on git push
+
+3. MOBILE APP DEPLOYMENT
+------------------------
+```bash
+cd mobile
+npm install
+npx expo start
+# Scan QR code with Expo Go app
+```
+
+4. FULL STACK DEVELOPMENT
+-------------------------
+```bash
+# From root directory
+npm run dev
+# This starts both backend and frontend simultaneously
+```
+
+DEVELOPMENT WORKFLOW
+====================
+
+1. SETUP DEVELOPMENT ENVIRONMENT
+--------------------------------
+```bash
+# Clone repository
+git clone <repository-url>
+cd SeaSentinel
+
+# Install all dependencies
+npm run install-all
+
+# Setup environment
+cp backend/env.example backend/.env
+# Add your API keys to backend/.env
+
+# Start development servers
+npm run dev
+```
+
+2. TESTING THE SYSTEM
+---------------------
+- Website: http://localhost:3000
+- Backend API: http://localhost:8000
+- API Documentation: http://localhost:8000/docs
+- Mobile: Scan QR code with Expo Go
+
+3. MODIFICATION GUIDELINES
+--------------------------
+- Backend changes: Modify files in backend/ directory
+- Frontend changes: Modify files in frontend/src/ directory
+- Mobile changes: Modify files in mobile/src/ directory
+- Database changes: Update models.py and run migrations
+- API changes: Update main.py endpoints and schemas.py
+- UI changes: Update Tailwind classes and Framer Motion animations
+
+COMMON MODIFICATION SCENARIOS
+=============================
+
+1. ADDING NEW HAZARD TYPES
+--------------------------
+- Update hazard_types enum in models.py
+- Add new type to frontend hazard type options
+- Update mobile app hazard type selection
+- Add new type to mock hazard examples
+
+2. MODIFYING ALERT MESSAGES
+---------------------------
+- Update message templates in services.py
+- Modify voice message content in Twilio integration
+- Update SMS message templates
+- Add new language support
+
+3. ADDING NEW WEATHER SOURCES
+-----------------------------
+- Add new API integration in WeatherService class
+- Update weather data processing logic
+- Add new weather hazard types
+- Update frontend weather display
+
+4. MODIFYING UI/UX
+------------------
+- Update Tailwind CSS classes for styling
+- Modify Framer Motion animations
+- Update component layouts and designs
+- Add new interactive elements
+
+5. ADDING NEW API ENDPOINTS
+---------------------------
+- Add new routes in main.py
+- Create corresponding schemas in schemas.py
+- Add service methods in services.py
+- Update frontend API service functions
+
+TROUBLESHOOTING
+===============
+
+Common Issues:
+1. Twilio API errors: Check credentials in .env file
+2. Database connection issues: Ensure SQLite file permissions
+3. Weather API failures: Check API keys and network connectivity
+4. Mobile app issues: Clear Expo cache and restart
+5. Frontend build errors: Check Node.js version and dependencies
+6. Port conflicts: Use taskkill /F /IM python.exe to free port 8000
+7. Backend import errors: Ensure uvicorn is run from backend directory
+8. Frontend compilation errors: Check for undefined variables and unused imports
+
+Debug Steps:
+1. Check backend logs for API errors
+2. Verify environment variables are set correctly
+3. Test API endpoints with Swagger UI
+4. Check browser console for frontend errors
+5. Use Expo debugger for mobile app issues
+6. Check for Twilio authentication errors in backend logs
+
+CURRENT STATUS AND FIXES
+========================
+
+Recent Updates (Latest):
+- ✅ Fixed Live Map to display weather overlays (precipitation, temperature, wind)
+- ✅ Fixed Report Hazard functionality with immediate SMS and voice alerts
+- ✅ Added mock social media posts to Social Feed page
+- ✅ Implemented immediate alert system to demo numbers
+- ✅ Added weather integration with multiple APIs
+- ✅ Created mock hazard suggestions for easy testing
+- ✅ Fixed frontend compilation errors
+- ✅ Updated backend to trigger alerts on hazard creation
+
+Known Issues:
+- Twilio authentication errors (requires valid API keys)
+- Weather API calls may fail without valid keys (fallback to mock data)
+- Some unused variables in frontend (non-critical warnings)
+
+SECURITY CONSIDERATIONS
+=======================
+- API keys stored in environment variables
+- Input validation on all endpoints
+- File upload restrictions and validation
+- Rate limiting on API endpoints
+- CORS configuration for cross-origin requests
+- SQL injection prevention with SQLAlchemy ORM
+
+PERFORMANCE OPTIMIZATIONS
+=========================
+- Database indexing on frequently queried fields
+- Image compression for uploaded photos
+- API response caching where appropriate
+- Lazy loading for large datasets
+- Optimized database queries
+- Frontend code splitting and lazy loading
+- Weather data auto-update every 5 minutes
+
+FUTURE ENHANCEMENTS
+===================
+- Real-time notifications with WebSockets
+- Machine learning for hazard prediction
+- Advanced weather forecasting integration
+- User authentication and profiles
+- Push notifications for mobile app
+- Advanced analytics and reporting
+- Integration with more weather services
+- Enhanced social media monitoring
+- Offline functionality for mobile app
+- Advanced mapping features
+
+CONTACT AND SUPPORT
+===================
+- Project documentation: README.md, DEPLOYMENT.md, QUICK_START.md
+- API documentation: http://localhost:8000/docs (when running)
+- Issue tracking: GitHub issues
+- Development team: [Your team contact information]
+
+This documentation provides a complete understanding of the SeaSentinel project structure, functionality, and implementation details. Any Cursor agent can use this information to understand the system and make necessary modifications.
+
+Last Updated: [Current Date]
+Version: 2.0
+Status: Fully Functional MVP with Weather Integration and Immediate Alert System
