@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: seasentinel-backend
+    env: python
+    plan: free
+    buildCommand: "cd backend && pip install -r requirements.txt"
+    startCommand: "cd backend && python -m uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.18
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_PHONE_NUMBER
+        sync: false
+      - key: DEMO_PHONE_NUMBERS
+        sync: false
+      - key: HELPLINE_PHONE_NUMBER
+        sync: false
+      - key: KEAWEATHER_API_KEY
+        sync: false
+      - key: IMD_API_KEY
+        sync: false
+      - key: OPENWEATHER_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        value: sqlite:///./seasentinel.db
+
+  - type: web
+    name: seasentinel-frontend
+    env: static
+    plan: free
+    buildCommand: "cd frontend && npm install && npm run build"
+    staticPublishPath: ./frontend/build
+    envVars:
+      - key: REACT_APP_API_URL
+        value: https://seasentinel-backend.onrender.com
